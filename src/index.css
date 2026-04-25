@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── DARK MODE (default) ── */
+:root {
+  --bg:      #0b0c0e;
+  --bg2:     #111315;
+  --bg3:     #181a1d;
+  --bg4:     #1f2124;
+  --bg5:     #272a2e;
+  --border:  #2a2d32;
+  --border2: #363a40;
+  --txt:     #e8eaed;
+  --txt2:    #8a8f99;
+  --txt3:    #4a4f5a;
+}
+
+/* ── LIGHT MODE ── */
+html.light {
+  --bg:      #f4f5f7;
+  --bg2:     #ffffff;
+  --bg3:     #f9fafb;
+  --bg4:     #eef0f3;
+  --bg5:     #e2e5ea;
+  --border:  #dde0e6;
+  --border2: #c8cdd6;
+  --txt:     #111318;
+  --txt2:    #4b5263;
+  --txt3:    #9098a8;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body {
+    direction: rtl;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background-color: var(--bg);
+    color: var(--txt);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full bg-bg-4 border border-border-2 rounded-lg px-3 py-2 text-txt text-sm
+           focus:outline-none focus:border-accent transition-colors placeholder-txt-3;
+  }
+  .select-base {
+    @apply w-full bg-bg-4 border border-border-2 rounded-lg px-3 py-2 text-txt text-sm
+           focus:outline-none focus:border-accent transition-colors cursor-pointer;
+  }
+  .card-base {
+    @apply bg-bg-3 border border-border rounded-xl p-5;
+  }
+  .btn-base {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+           transition-all duration-150 cursor-pointer border-none font-arabic;
+  }
+  .table-th {
+    @apply bg-bg-4 px-4 py-3 text-right text-[11px] text-txt-3 font-medium tracking-wide
+           border-b border-border uppercase font-mono;
+  }
+  .table-td {
+    @apply px-4 py-3 border-b border-border text-sm text-txt;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
